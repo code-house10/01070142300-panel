@@ -1,11 +1,10 @@
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'); /* before Tailwind so utilities win, as in the original */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ===== Original index.html styles (unchanged) ===== */
 body {
-  font-family: 'cairo', sans-serif;
+  font-family: var(--font-cairo), 'Cairo', sans-serif;
   background-color: #F9FAFB;
   color: #1F2937;
   overflow-x: hidden;

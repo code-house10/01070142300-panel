@@ -1,6 +1,6 @@
 // Public-site section renderers. Markup mirrors the original index.html 1:1; only content comes from the DB.
 import Link from 'next/link';
-import { rich } from '@/lib/content';
+import { rich, optImg, optSrcSet } from '@/lib/content';
 
 const H = (html) => ({ dangerouslySetInnerHTML: { __html: html } });
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -29,7 +29,7 @@ function Hero({ d, s }) {
         <div className="swiper-wrapper">
           {list(d.slides).map((sl, i) => (
             <div key={i} className="swiper-slide hero-slider-slide">
-              <img src={sl.image} alt={sl.alt || ''} {...(i ? { loading: 'lazy' } : { fetchPriority: 'high' })} />
+              <img src={optImg(sl.image, 1920)} srcSet={optSrcSet(sl.image, [640, 1024, 1440, 1920])} sizes="100vw" alt={sl.alt || ''} decoding="async" {...(i ? { loading: 'lazy' } : { fetchPriority: 'high' })} />
               <div className="hero-overlay">
                 {sl.badge && <span className="bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold mb-4 w-fit animate-pulse">{sl.badge}</span>}
                 {i === 0 ? (
@@ -103,7 +103,7 @@ function Coverage({ d, s }) {
           </div>
           <div className="w-full md:w-1/2">
             {d.image && (
-              <img src={d.image} loading="lazy" className="rounded-3xl shadow-2xl w-full object-cover transform rotate-2 hover:rotate-0 transition-all duration-500" alt={d.imageAlt || ''} />
+              <img src={optImg(d.image, 900)} loading="lazy" decoding="async" className="rounded-3xl shadow-2xl w-full object-cover transform rotate-2 hover:rotate-0 transition-all duration-500" alt={d.imageAlt || ''} />
             )}
           </div>
         </div>
@@ -115,7 +115,7 @@ function Coverage({ d, s }) {
           {list(d.areas).map((a, i) => (
             <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
               <div className="relative h-56 overflow-hidden">
-                <img src={a.image} alt={a.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                <img src={optImg(a.image, 640)} alt={a.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                 {i === 0 && <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>}
               </div>
               <div className="p-6 text-right relative">
@@ -237,7 +237,7 @@ function Gallery({ d }) {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
           {list(d.images).map((g, i) => (
             <a key={i} href={g.image} target="_blank" rel="noopener" className="block rounded-2xl overflow-hidden shadow-soft group aspect-[4/3]">
-              <img src={g.image} alt={g.alt || ''} title={g.alt || ''} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <img src={optImg(g.image, 640)} alt={g.alt || ''} title={g.alt || ''} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
             </a>
           ))}
         </div>
@@ -323,7 +323,7 @@ export function PostGrid({ posts }) {
       {posts.map((p) => (
         <Link key={p.id} href={`/blog/${encodeURIComponent(p.slug)}`} className="bg-white rounded-2xl overflow-hidden shadow-soft service-card group block">
           <div className="relative h-56 overflow-hidden bg-neutral-200">
-            {p.cover && <img src={p.cover} alt={p.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />}
+            {p.cover && <img src={optImg(p.cover, 640)} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />}
           </div>
           <div className="p-6 text-right">
             <h3 className="text-xl font-bold text-primary mb-3">{p.title}</h3>

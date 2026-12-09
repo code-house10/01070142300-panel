@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { marked } from 'marked';
-import { getPostBySlug, getSettings } from '@/lib/content';
+import { getPostBySlug, getSettings, optImg } from '@/lib/content';
 import { CallLink } from '@/components/Sections';
 
 export const revalidate = 3600;
@@ -48,7 +48,7 @@ export default async function PostPage({ params }) {
             {new Date(p.published_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}
           </time>
         )}
-        {p.cover && <img src={p.cover} alt={p.title} className="w-full rounded-3xl shadow-2xl mb-10 max-h-[480px] object-cover" />}
+        {p.cover && <img src={optImg(p.cover, 1200)} fetchPriority="high" alt={p.title} className="w-full rounded-3xl shadow-2xl mb-10 max-h-[480px] object-cover" />}
         <div className="prose-ar text-lg text-gray-700" dangerouslySetInnerHTML={{ __html: html }} />
         <div className="bg-gradient-primary text-white rounded-3xl p-8 text-center mt-12 shadow-2xl">
           <h2 className="text-2xl font-bold mb-4">محتاج تنقل عفشك؟</h2>

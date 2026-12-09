@@ -165,13 +165,19 @@ export async function uploadImage(form) {
   const file = form.get('file');
   if (!file || typeof file === 'string') return { error: 'لم يتم اختيار ملف' };
   if (file.size > MAX_UPLOAD) return { error: 'حجم الصورة أكبر من 5 ميجا' };
-  const buf = Buffer.from(await file.arrayBuffer());
-  const ext = SIGNATURES.find(([, test]) => test(buf))?.[0];
+  let buf = Buffer.from(await file.arrayBuffer());
+  let ext = SIGNATURES.find(([, test]) => test(buf))?.[0];
   if (!ext) return { error: 'نوع الملف غير مدعوم (JPG, PNG, WEBP, GIF, ICO فقط)' };
+  // Compress photos: max 1920px wide, WebP. GIF (animation) and ICO (favicon) are kept as-is.
+  if (['jpg', 'png', 'webp'].includes(ext)) {
+    const sharp = (await import('sharp')).default;
+    buf = await sharp(buf).rotate().resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
+    ext = 'webp';
+  }
   const name = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${ext}`;
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { put } = await import('@vercel/blob');
-    const blob = await put(`uploads/${name}`, buf, { access: 'public', contentType: file.type || undefined });
+    const blob = await put(`uploads/${name}`, buf, { access: 'public', contentType: ext === 'webp' ? 'image/webp' : file.type || undefined });
     return { url: blob.url };
   }
   if (process.env.VERCEL) return { error: 'أضف Vercel Blob للمشروع لتفعيل رفع الصور' };
