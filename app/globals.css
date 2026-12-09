@@ -1,0 +1,73 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'); /* before Tailwind so utilities win, as in the original */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Original index.html styles (unchanged) ===== */
+body {
+  font-family: 'cairo', sans-serif;
+  background-color: #F9FAFB;
+  color: #1F2937;
+  overflow-x: hidden;
+}
+html { scroll-behavior: smooth; }
+.bg-gradient-primary { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%); }
+.service-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-bottom: 4px solid #F59E0B;
+}
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+.accordion-button[aria-expanded="true"] + .accordion-content { max-height: 500px; }
+.accordion-button[aria-expanded="true"] { color: #F59E0B; }
+.accordion-button .icon-plus { display: block; }
+.accordion-button .icon-minus { display: none; }
+.accordion-button[aria-expanded="true"] .icon-plus { display: none; }
+.accordion-button[aria-expanded="true"] .icon-minus { display: block; }
+.timeline-item { position: relative; padding-right: 40px; padding-bottom: 40px; border-right: 2px dashed #CBD5E1; }
+.timeline-item:last-child { border-right: 2px solid transparent; padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; right: -21px; top: 0; width: 40px; height: 40px; border-radius: 50%;
+  background: #F59E0B; color: #FFF; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; border: 4px solid #FFF; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); z-index: 10;
+}
+.hero-swiper-container { width: 100%; height: 75vh; min-height: 500px; }
+.hero-slider-slide { position: relative; height: 100%; width: 100%; }
+.hero-slider-slide img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.4));
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 0 5% 0 10%; color: white; text-align: right;
+}
+@keyframes ring-animation {
+  0%, 100% { transform: rotate(0) scale(1); }
+  10%, 30%, 50%, 70%, 90% { transform: rotate(-15deg) scale(1.1); }
+  20%, 40%, 60%, 80% { transform: rotate(15deg) scale(1.1); }
+}
+.animate-ring { animation: ring-animation 2s ease-in-out infinite; }
+.slider-container { overflow: hidden; }
+.slider-wrapper { display: flex; transition: transform 0.5s ease-in-out; }
+.slider-slide { min-width: 100%; box-sizing: border-box; }
+
+/* ===== Blog article body ===== */
+.prose-ar h2 { font-size: 1.6rem; font-weight: 800; color: #111827; margin: 2rem 0 0.75rem; }
+.prose-ar h3 { font-size: 1.3rem; font-weight: 700; color: #1E3A8A; margin: 1.5rem 0 0.5rem; }
+.prose-ar p { margin: 0 0 1rem; line-height: 2; }
+.prose-ar ul, .prose-ar ol { margin: 0 1.5rem 1rem 0; line-height: 2; }
+.prose-ar ul { list-style: disc; }
+.prose-ar ol { list-style: decimal; }
+.prose-ar a { color: #1E3A8A; text-decoration: underline; }
+.prose-ar img { border-radius: 1rem; margin: 1.5rem 0; max-width: 100%; height: auto; }
+.prose-ar strong { color: #111827; }
+.prose-ar blockquote { border-right: 4px solid #F59E0B; padding-right: 1rem; color: #4B5563; margin: 1rem 0; }
+
+/* ===== Admin ===== */
+.adm-input { @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20; }
+.adm-label { @apply mb-1 block text-sm font-bold text-gray-700; }
+.adm-btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-dark disabled:opacity-50; }
+.adm-btn-light { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-bold text-gray-700 transition hover:bg-gray-50; }
+.adm-card { @apply rounded-2xl border border-gray-100 bg-white p-4 shadow-soft md:p-6; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

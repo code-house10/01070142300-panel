@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TGMZB3J3');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5KZK4TJ7');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الحكمة لنقل العفش | خدمات نقل وتغليف الأثاث (Modern V6)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1E3A8A', // Royal Blue
+                            light: '#3B82F6',
+                            dark: '#172554',
+                        },
+                        secondary: {
+                            DEFAULT: '#F59E0B', // Golden Amber
+                            hover: '#D97706',
+                        },
+                        neutral: {
+                            50: '#F9FAFB',
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            800: '#1F2937',
+                            900: '#111827',
+                        }
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(245, 158, 11, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'cairo', sans-serif;
+            background-color: #F9FAFB;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+        
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Gradients */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+        }
+
+        /* Card Hover Effects */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-bottom: 4px solid #F59E0B;
+        }
+
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-button[aria-expanded="true"] + .accordion-content {
+            max-height: 500px;
+        }
+        .accordion-button[aria-expanded="true"] {
+            color: #F59E0B;
+        }
+        .accordion-button .icon-plus { display: block; }
+        .accordion-button .icon-minus { display: none; }
+        .accordion-button[aria-expanded="true"] .icon-plus { display: none; }
+        .accordion-button[aria-expanded="true"] .icon-minus { display: block; }
+
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-right: 40px;
+            padding-bottom: 40px;
+            border-right: 2px dashed #CBD5E1;
+        }
+        .timeline-item:last-child {
+            border-right: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            right: -21px;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #F59E0B;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            border: 4px solid #FFF;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        /* Swiper Customization */
+        .hero-swiper-container {
+            width: 100%;
+            height: 75vh;
+            min-height: 500px;
+        }
+        .hero-slider-slide {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+        .hero-slider-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.4));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 5% 0 10%;
+            color: white;
+            text-align: right;
+        }
+        
+        /* Floating Button Animation */
+        @keyframes ring-animation {
+            0%, 100% { transform: rotate(0) scale(1); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-15deg) scale(1.1); }
+            20%, 40%, 60%, 80% { transform: rotate(15deg) scale(1.1); }
+        }
+        .animate-ring {
+            animation: ring-animation 2s ease-in-out infinite;
+        }
+
+        /* Testimonial Slider */
+        .slider-container { overflow: hidden; }
+        .slider-wrapper { display: flex; transition: transform 0.5s ease-in-out; }
+        .slider-slide { min-width: 100%; box-sizing: border-box; }
+    </style>
+</head>
+<body class="bg-neutral-50 text-neutral-800">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TGMZB3J3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KZK4TJ7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <!-- 🟧 Top Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-soft border-b border-gray-100">
+        <nav class="container mx-auto px-4 md:px-8 py-3">
+            <div class="flex justify-between items-center">
+                
+                <!-- 1. Logo Implementation -->
+                <a href="#" class="flex items-center gap-3">
+                    <!-- 
+                         📝 LOGO SETTINGS:
+                         Change the width and height values in the style="" attribute below to resize your logo.
+                         For Desktop, 120px-180px width is recommended.
+                         For Mobile, the image resizes automatically or you can set a separate class.
+                    -->
+                    <img src="https://ik.imagekit.io/mkek1asn5/images/logo.png?updatedAt=1773687772767" 
+                         alt="شعار شركة الحكمة" 
+                         style="width: 95px; height: auto;" 
+                         class="object-contain">
+                    
+                    <!-- 📱 Mobile Company Name (Visible only on Mobile) -->
+                    <span class="lg:hidden text-sm font-extrabold text-primary leading-tight"><br><br><br>
+                        الحكمة لنقل العفش
+                    </span>
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-8 space-x-reverse font-bold text-gray-600">
+                    <a href="#" class="text-primary hover:text-secondary transition-colors">الرئيسية</a>
+                    <a href="#about" class="hover:text-primary transition-colors">من نحن</a>
+                    <a href="#services" class="hover:text-primary transition-colors">خدماتنا</a>
+                    <a href="#coverage" class="hover:text-primary transition-colors">مناطق الخدمة</a>
+                    <a href="#fleet" class="hover:text-primary transition-colors">لماذا نحن؟</a>
+                    <a href="#testimonials" class="hover:text-primary transition-colors">آراء العملاء</a>
+                    <a href="#faq" class="hover:text-primary transition-colors">الأسئلة الشائعة</a>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <a href="tel:01032231931" class="hidden md:flex bg-secondary hover:bg-secondary-hover text-white font-bold px-6 py-2.5 rounded-full shadow-glow transition-all transform hover:scale-105">
+                        <i class="fas fa-phone-alt ml-2"></i> اطلب عرض سعر
+                    </a>
+                    <button id="mobile-menu-button" class="lg:hidden text-2xl text-primary p-2">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+             <div class="p-4 flex flex-col items-center justify-center border-b border-gray-100">
+                 <!-- Mobile Menu Logo -->
+                 <img src="https://placehold.co/150x50/1E3A8A/FFFFFF?text=Logo" 
+                      alt="شعار شركة الحكمة" 
+                      style="width: 120px; height: auto;"
+                      class="mb-2">
+                 <span class="text-primary font-bold">الحكمة لنقل العفش</span>
+             </div>
+             <a href="#" class="block text-right py-3 px-6 text-primary font-bold bg-gray-50 border-r-4 border-primary">الرئيسية</a>
+             <a href="#about" class="block text-right py-3 px-6 hover:bg-gray-50 border-b border-gray-100">من نحن</a>
+             <a href="#services" class="block text-right py-3 px-6 hover:bg-gray-50 border-b border-gray-100">خدماتنا</a>
+             <a href="#coverage" class="block text-right py-3 px-6 hover:bg-gray-50 border-b border-gray-100">مناطق الخدمة</a>
+             <a href="#fleet" class="block text-right py-3 px-6 hover:bg-gray-50 border-b border-gray-100">لماذا نحن؟</a>
+             <a href="#testimonials" class="block text-right py-3 px-6 hover:bg-gray-50 border-b border-gray-100">آراء العملاء</a>
+             <a href="#faq" class="block text-right py-3 px-6 hover:bg-gray-50 border-b border-gray-100">الأسئلة الشائعة</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 🖼 Hero Section (Swiper.js) -->
+        <section class="relative bg-neutral-900">
+            <div class="swiper hero-swiper-container">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide hero-slider-slide">
+                        <img src="https://ik.imagekit.io/mkek1asn5/images/عمالة-مدربة-باحترافية.webp" alt="خبرة في نقل الأثاث" onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0D1B2A/FFFFFF?text=Experience';">
+                        <div class="hero-overlay">
+                            <span class="bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold mb-4 w-fit animate-pulse">شركة الحكمة لنقل العفش</span>
+                            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight max-w-3xl">خبرة تزيد عن <span class="text-secondary">10 سنوات</span><br>في نقـل الأثـاث بـاحترافيـة</h1>
+                            <p class="text-lg md:text-xl text-gray-200 max-w-2xl mb-8">نحن نضمن سلامة ممتلكاتك من خلال فريق محترف ومعدات حديثة.</p>
+                            <div class="flex gap-4">
+                                <a href="javascript:void(0)" data-phone="01032231931" class="bg-primary hover:bg-primary-light text-white px-8 py-3 rounded-lg font-bold transition-all shadow-lg border border-primary-light">اتصل الآن</a>
+                                <a href="#services" class="bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-lg font-bold backdrop-blur-sm transition-all border border-white/30">خدماتنا</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide hero-slider-slide">
+                        <img src="https://ik.imagekit.io/mkek1asn5/images/slide4.webp" alt="خدمات فك وتركيب وتغليف" onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0D1B2A/FFFFFF?text=Packaging';">
+                        <div class="hero-overlay">
+                             <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight text-white">فك وتركيب <span class="text-secondary">وتغليف شامل</span></h1>
+                            <p class="text-lg md:text-xl text-gray-200 max-w-2xl mb-8">فريقنا متخصص لضمان سلامة كل قطعة من ممتلكاتك باستخدام أفضل الخامات.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide hero-slider-slide">
+                        <img src="https://ik.imagekit.io/mkek1asn5/images/slide1.webp" alt="أحدث أوناش الرفع" onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0D1B2A/FFFFFF?text=Winches';">
+                        <div class="hero-overlay">
+                            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight text-white">أحـدث أونـاش <span class="text-secondary">الـرفـع الهيدروليكي</span></h1>
+                            <p class="text-lg md:text-xl text-gray-200 max-w-2xl mb-8">نصل للأدوار العليا بسهولة ويسر، لا داعي للقلق من المداخل الضيقة والسلالم.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide hero-slider-slide">
+                        <img src="https://ik.imagekit.io/mkek1asn5/images/slide3.webp" alt="خصم خاص على خدمات النقل" onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0D1B2A/FFFFFF?text=Discount';">
+                        <div class="hero-overlay">
+                            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight text-white">خصـم <span class="text-secondary">25%</span> اليـوم</h1>
+                            <p class="text-lg md:text-xl text-gray-200 max-w-2xl mb-8">اتصل الآن واحصل على عرض سعر مجاني فوري لخدمة النقل.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- 🧱 About Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                     <span class="text-primary font-bold tracking-wider text-sm uppercase">من نحن</span>
+                     <h2 class="text-3xl md:text-5xl font-black mt-2 text-neutral-900">لماذا تختار <span class="text-secondary">شركة الحكمة؟</span></h2>
+                     <div class="w-20 h-1 bg-secondary mx-auto mt-6 rounded-full"></div>
+                     <p class="text-gray-600 max-w-2xl mx-auto mt-6 text-lg leading-relaxed">لأننا نؤمن بأن عملية النقل يجب أن تكون بداية جديدة ومريحة. نحن نجمع بين الخبرة، الدقة، والاهتمام بالتفاصيل.</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="bg-neutral-50 p-10 rounded-3xl text-center service-card border border-gray-100">
+                        <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-primary">
+                            <i class="fas fa-clock text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-neutral-900 mb-3">السرعة والدقة</h3>
+                        <p class="text-gray-600">نلتزم بالمواعيد وننجز العمل بكفاءة عالية لنوفر وقتك وجهدك.</p>
+                    </div>
+                    <div class="bg-neutral-50 p-10 rounded-3xl text-center service-card border border-gray-100">
+                        <div class="w-20 h-20 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-secondary">
+                            <i class="fas fa-shield-alt text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-neutral-900 mb-3">الأمان والضمان</h3>
+                        <p class="text-gray-600">نقدم ضماناً كاملاً على جميع المنقولات ونستخدم أفضل مواد التغليف.</p>
+                    </div>
+                    <div class="bg-neutral-50 p-10 rounded-3xl text-center service-card border border-gray-100">
+                        <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-primary">
+                            <i class="fas fa-users-cog text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-neutral-900 mb-3">فريق محترف</h3>
+                        <p class="text-gray-600">عمالة مدربة على أعلى مستوى للتعامل مع جميع أنواع الأثاث.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Content Section -->
+        <section id="coverage" class="py-20 bg-neutral-100">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row gap-12 items-center mb-16">
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-neutral-900 leading-snug">نقل عفش في القاهرة <br><span class="text-primary">خدمة احترافية وسريعة</span></h2>
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">هل تبحث عن شركة نقل عفش موثوقة في القاهرة؟ نحن نقدم لك خدمة شاملة تغطي جميع المناطق: مدينة نصر، التجمع، الشيخ زايد، والمعادي.</p>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border-r-4 border-secondary">
+                            <h3 class="text-xl font-bold mb-4 text-neutral-800">✅ مميزات خدمتنا:</h3>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-700">
+                                <li class="flex items-center"><i class="fas fa-check text-secondary ml-2"></i> فريق عمل مدرب</li>
+                                <li class="flex items-center"><i class="fas fa-check text-secondary ml-2"></i> سيارات مغلقة</li>
+                                <li class="flex items-center"><i class="fas fa-check text-secondary ml-2"></i> ونش رفع حديث</li>
+                                <li class="flex items-center"><i class="fas fa-check text-secondary ml-2"></i> تغليف احترافي</li>
+                                <li class="flex items-center"><i class="fas fa-check text-secondary ml-2"></i> خدمة 24 ساعة</li>
+                                <li class="flex items-center"><i class="fas fa-check text-secondary ml-2"></i> أسعار تنافسية</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-التجمع-الخامس-ومدينتي-والرحاب.webp" class="rounded-3xl shadow-2xl w-full object-cover transform rotate-2 hover:rotate-0 transition-all duration-500" alt="نقل عفش">
+                    </div>
+                </div>
+                
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-neutral-900">🌇 خدماتنا تغطي كل المناطق</h3>
+                </div>
+                
+                <!-- START: Updated Service Card Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Cards with improved styling -->
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://ik.imagekit.io/mkek1asn5/images/نقل_عفش_مدينة_نصر.webp" alt="نقل عفش مدينة نصر" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Nasr+City';">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+                        </div>
+                        <div class="p-6 text-right relative">
+                            <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-city text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">نقل عفش مدينة نصر</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">نوفر سيارات مجهزة وأطقم مدربة تعمل على مدار اليوم في الحي العاشر، الحي السابع، وعباس العقاد.</p>
+                        </div>
+                    </div>
+                    
+                     <!-- Card 2 -->
+                     <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-مصر-الجديدة.webp" alt="نقل عفش مصر الجديدة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Heliopolis';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                            <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-plane-departure text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">نقل عفش مصر الجديدة</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">خدمات نقل مع التغليف الكامل في مصر الجديدة، من الكوربة حتى النزهة، لضمان انتقال سلس.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-التجمع-الخامس-ومدينتي-والرحاب.webp" alt="نقل عفش التجمع الخامس" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=New+Cairo';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                             <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-home text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">نقل عفش التجمع والرحاب</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">الخيار الأول لعملاء الكمبوندات في التجمع الخامس ومدينتي، سيارات حديثة وونش رفع داخلي.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-الشيخ-زايد-و6-أكتوبر.webp" alt="نقل عفش الشيخ زايد" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Sheikh+Zayed';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                             <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-tree text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">نقل عفش زايد وأكتوبر</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">متخصصون في فك وتركيب غرف النوم والمطابخ للفيلات والشقق داخل كمبوندات زايد وأكتوبر.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-المعادي-وحلوان.webp" alt="نقل عفش المعادي" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Maadi';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                             <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-leaf text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">نقل عفش المعادي وحلوان</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">حلول سريعة تشمل الفك، التغليف، النقل، والتركيب مع متابعة لحظية في المعادي وحلوان.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-المهندسين-والدقي-والعجوزة.webp" alt="نقل عفش المهندسين" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Mohandessin';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                             <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-building text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">نقل عفش المهندسين والدقي</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">خدمة فورية بأسطول سيارات متنوع في المهندسين، الدقي، والعجوزة.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                             <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-شيراتون-والنزهة-الجديدة-وجسر-السويس.webp" alt="نقل عفش شيراتون" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Sheraton';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                             <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-plane text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">شيراتون وجسر السويس</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">سيارات نقل مجهزة وصناديق خاصة لسكان شيراتون والنزهة الجديدة.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://ik.imagekit.io/mkek1asn5/images/شركة-نقل-عفش-بالمقطم.webp" alt="شركة نقل عفش بالمقطم" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Mokattam';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                             <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-mountain text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">نقل عفش المقطم</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">خدمة شاملة للهضبة العليا والسفلى مع ونش رفع للأدوار المرتفعة.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 9 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-soft service-card group">
+                        <div class="relative h-56 overflow-hidden">
+                             <img src="https://ik.imagekit.io/mkek1asn5/images/نقل-عفش-العبور-والهرم-وفيصل-والعمرانية.webp" alt="نقل عفش العبور" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0D1B2A/FFFFFF?text=Obour';">
+                        </div>
+                        <div class="p-6 text-right relative">
+                             <div class="absolute -top-6 left-6 bg-secondary text-white w-12 h-12 flex items-center justify-center rounded-lg shadow-lg"><i class="fas fa-road text-xl"></i></div>
+                            <h4 class="text-xl font-bold text-primary mb-3 mt-2">العبور والهرم وفيصل</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed">أسعار مميزة وخصومات تصل لـ 30% في العبور والهرم وفيصل.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- END: Updated Service Card Grid -->
+                
+                <div class="bg-gradient-primary text-white rounded-3xl p-10 text-center my-16 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/20 rounded-full -ml-20 -mb-20 blur-3xl"></div>
+                    
+                    <h3 class="text-3xl font-bold mb-4 relative z-10">🎁 عروض وخصومات حصرية</h3>
+                    <p class="text-blue-100 mb-8 text-lg max-w-3xl mx-auto relative z-10">احجز اليوم واحصل على خصم 25% على أول عملية نقل داخل أي منطقة من المناطق التالية: التجمع الخامس، مدينة نصر، مصر الجديدة، الشيخ زايد، الهرم، المقطم.</p>
+                    <div class="relative z-10">
+                        <a href="javascript:void(0)" data-phone="01032231931" class="bg-secondary hover:bg-secondary-hover text-white font-bold px-10 py-4 rounded-xl shadow-lg transition-all transform hover:scale-105 inline-block text-lg">
+                            <i class="fas fa-phone-volume ml-2"></i> اتصل الآن على وإعرف عروض نقل العفش
+                        </a>
+                        <p class="mt-4 text-blue-200 text-sm">📲 متاحون أيضاً عبر واتساب طوال اليوم</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🔧 Services Section -->
+        <section id="services" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                     <span class="text-secondary font-bold tracking-wider text-sm uppercase">خدمات متكاملة</span>
+                     <h2 class="text-3xl md:text-4xl font-black mt-2 text-neutral-900">خدماتنا المصممة <span class="text-primary">لراحتك</span></h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-box-open text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">تغليف احترافي</h3>
+                        <p class="text-gray-500 text-sm">نستخدم خامات تغليف متنوعة تناسب كل قطعة أثاث لضمان حماية كاملة.</p>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-tools text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">فك وتركيب</h3>
+                        <p class="text-gray-500 text-sm">فنيون متخصصون في فك وتركيب غرف النوم، المطابخ، المكيفات، والستائر.</p>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-truck-loading text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">سيارات مغلقة</h3>
+                        <p class="text-gray-500 text-sm">أسطول من السيارات المجهزة والمغلقة للحفاظ على الأثاث من الأتربة.</p>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-warehouse text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">تخزين آمن</h3>
+                        <p class="text-gray-500 text-sm">مستودعات آمنة ومجهزة لتخزين أثاثك لأي فترة تحتاجها.</p>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-building text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">نقل المكاتب</h3>
+                        <p class="text-gray-500 text-sm">خدمات متخصصة لنقل الشركات والمكاتب بأقل تأثير على سير العمل.</p>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-couch text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">نقل أثاث ايكيا</h3>
+                        <p class="text-gray-500 text-sm">فريق متخصص في فك وتركيب أثاث ايكيا المعقد والحفاظ عليه.</p>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-truck-ramp-box text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">ونش هيدروليكي</h3>
+                        <p class="text-gray-500 text-sm">حلول عملية للأدوار المرتفعة والمداخل الضيقة باستخدام أحدث الأوناش.</p>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:border-secondary/50 hover:bg-neutral-50 transition-colors group">
+                        <i class="fas fa-fan text-3xl text-primary mb-4 group-hover:scale-110 transition-transform block"></i>
+                        <h3 class="text-xl font-bold mb-2 text-neutral-800">فك وتركيب التكييف</h3>
+                        <p class="text-gray-500 text-sm">فنيون متخصصون لفك وإعادة شحن وتركيب وحدات التكييف.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 📋 Our Process Section -->
+        <section id="process" class="py-20 bg-neutral-900 text-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/3">
+                        <h2 class="text-3xl md:text-5xl font-black mb-6 text-white">كيف نعمل؟</h2>
+                        <p class="text-gray-400 text-lg mb-8">4 خطوات بسيطة تفصلك عن منزلك الجديد. عملية منظمة وواضحة تضمن لك راحة البال.</p>
+                        <a href="javascript:void(0)" data-phone="01032231931" class="inline-block bg-secondary text-white px-8 py-3 rounded-lg font-bold hover:bg-secondary-hover transition-colors">ابدأ الآن</a>
+                    </div>
+                    
+                    <div class="lg:w-2/3">
+                        <div class="timeline ml-4">
+                            <div class="timeline-item">
+                                <div class="timeline-dot">1</div>
+                                <h3 class="text-xl font-bold text-secondary mb-2">التواصل</h3>
+                                <p class="text-gray-300">اتصل بنا، وسنقوم بالرد عليك لفهم احتياجاتك وتقديم عرض سعر مبدئي.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot">2</div>
+                                <h3 class="text-xl font-bold text-secondary mb-2">التخطيط</h3>
+                                <p class="text-gray-300">نحدد معك الموعد المناسب ونضع خطة عمل مفصلة لعملية النقل.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot">3</div>
+                                <h3 class="text-xl font-bold text-secondary mb-2">التنفيذ</h3>
+                                <p class="text-gray-300">يصل فريقنا في الموعد للقيام بعمليات الفك والتغليف والتحميل باحترافية.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot">4</div>
+                                <h3 class="text-xl font-bold text-secondary mb-2">الوصول</h3>
+                                <p class="text-gray-300">نقل، تنزيل، وإعادة تركيب الأثاث في منزلك الجديد ليكون جاهزاً فوراً.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🚚 Why Us (Fleet) -->
+        <section id="fleet" class="py-20 bg-neutral-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                     <h2 class="text-3xl md:text-4xl font-black mb-4 text-neutral-900">أسباب تجعلنا <span class="text-primary">الأفضل</span></h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Cards stylized as Features -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border-b-4 border-primary">
+                        <div class="p-8 text-center">
+                            <i class="fas fa-user-friends text-4xl text-secondary mb-4"></i>
+                            <h3 class="text-xl font-bold text-neutral-900 mb-2">عمالة مدربة</h3>
+                            <p class="text-gray-500 text-sm">فريق من الفنيين والنجارين المتخصصين.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border-b-4 border-primary">
+                        <div class="p-8 text-center">
+                            <i class="fas fa-box text-4xl text-secondary mb-4"></i>
+                            <h3 class="text-xl font-bold text-neutral-900 mb-2">تغليف آمن</h3>
+                            <p class="text-gray-500 text-sm">استخدام أجود مواد التغليف لحماية العفش.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border-b-4 border-primary">
+                        <div class="p-8 text-center">
+                            <i class="fas fa-truck text-4xl text-secondary mb-4"></i>
+                            <h3 class="text-xl font-bold text-neutral-900 mb-2">سيارات مجهزة</h3>
+                            <p class="text-gray-500 text-sm">أسطول مغلق يحمي أثاثك من العوامل الجوية.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border-b-4 border-primary">
+                        <div class="p-8 text-center">
+                            <i class="fas fa-file-contract text-4xl text-secondary mb-4"></i>
+                            <h3 class="text-xl font-bold text-neutral-900 mb-2">ضمان شامل</h3>
+                            <p class="text-gray-500 text-sm">ضمان كتابي ضد أي خدوش أو تلفيات.</p>
+                        </div>
+                    </div>
+                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border-b-4 border-primary">
+                        <div class="p-8 text-center">
+                            <i class="fas fa-clock text-4xl text-secondary mb-4"></i>
+                            <h3 class="text-xl font-bold text-neutral-900 mb-2">التزام بالمواعيد</h3>
+                            <p class="text-gray-500 text-sm">احترام كامل لوقت العميل وجدول العمل.</p>
+                        </div>
+                    </div>
+                     <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border-b-4 border-primary">
+                        <div class="p-8 text-center">
+                            <i class="fas fa-tags text-4xl text-secondary mb-4"></i>
+                            <h3 class="text-xl font-bold text-neutral-900 mb-2">سعر شفاف</h3>
+                            <p class="text-gray-500 text-sm">بدون أي رسوم خفية أو تكاليف إضافية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <div class="bg-primary text-white py-16">
+            <div id="stats-bar" class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="flex flex-col items-center"><span class="counter-stat text-5xl font-black text-secondary" data-target="12000" data-prefix="+">0</span><span class="text-blue-200 mt-2 font-medium">عميل سعيد</span></div>
+                <div class="flex flex-col items-center"><span class="counter-stat text-5xl font-black text-secondary" data-target="25000" data-prefix="+">0</span><span class="text-blue-200 mt-2 font-medium">عملية نقل</span></div>
+                <div class="flex flex-col items-center"><span class="counter-stat text-5xl font-black text-secondary" data-target="27">0</span><span class="text-blue-200 mt-2 font-medium">محافظة</span></div>
+                <div class="flex flex-col items-center"><span class="counter-stat text-5xl font-black text-secondary" data-target="100" data-suffix="%">0</span><span class="text-blue-200 mt-2 font-medium">ضمان أمان</span></div>
+            </div>
+        </div>
+
+        <!-- 💬 Customer Testimonials -->
+        <section id="testimonials" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">آراء عملائنا</h2>
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="slider-container">
+                        <div id="slider-wrapper" class="slider-wrapper">
+                            <div class="slider-slide p-4">
+                                <div class="bg-neutral-50 p-10 rounded-3xl text-center shadow-lg border border-gray-100 relative">
+                                    <i class="fas fa-quote-right text-4xl text-primary/10 absolute top-6 right-8"></i>
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzmYNBilF0sSO_OeLzkCjlvzEU8PPUgyqLFbX8HpVfYqAXSG1F&s" alt="Client" class="w-20 h-20 rounded-full mx-auto mb-6 border-4 border-white shadow-md">
+                                    <p class="text-gray-600 italic text-lg mb-6 leading-relaxed">"خدمة فوق الممتازة! الفريق كان في منتهى الاحترافية والالتزام. أنصح بهم بشدة لكل من يبحث عن راحة البال."</p>
+                                    <p class="font-bold text-primary text-xl">على بسيونى</p>
+                                    <p class="text-sm text-secondary font-semibold">عميل من القاهرة</p>
+                                </div>
+                            </div>
+                            <div class="slider-slide p-4">
+                                <div class="bg-neutral-50 p-10 rounded-3xl text-center shadow-lg border border-gray-100 relative">
+                                    <i class="fas fa-quote-right text-4xl text-primary/10 absolute top-6 right-8"></i>
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMlBzhuXQjS8pTdA3VIhVcl1vMCKPyHshEETUAcUqebQ9fUFGJ&s" alt="Client" class="w-20 h-20 rounded-full mx-auto mb-6 border-4 border-white shadow-md">
+                                    <p class="text-gray-600 italic text-lg mb-6 leading-relaxed">"أفضل تجربة نقل على الإطلاق. كل شيء تم بسلاسة وبدون أي قلق. شكراً لفريق العمل الرائع."</p>
+                                    <p class="font-bold text-primary text-xl">نجلاء محسن</p>
+                                    <p class="text-sm text-secondary font-semibold">عميلة من الجيزة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="prev-slide" class="absolute top-1/2 -translate-y-1/2 -right-2 md:-right-4 bg-white text-primary shadow-lg rounded-full w-12 h-12 flex items-center justify-center hover:bg-primary hover:text-white transition-colors z-10"><i class="fas fa-chevron-right"></i></button>
+                    <button id="next-slide" class="absolute top-1/2 -translate-y-1/2 -left-2 md:-left-4 bg-white text-primary shadow-lg rounded-full w-12 h-12 flex items-center justify-center hover:bg-primary hover:text-white transition-colors z-10"><i class="fas fa-chevron-left"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🗺️ Map Section (Updated with specific Pin) -->
+        <section id="map" class="py-20 bg-neutral-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-neutral-900">موقعنا</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto">ميدان الجيش - العباسية</p>
+                </div>
+                <!-- Updated Iframe Query for Specific Location Pin -->
+                <div class="w-full h-[450px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                    <iframe
+                        src="https://maps.google.com/maps?q=ميدان+الجيش+العباسية+الحكمة+لنقل+العفش&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ❓ FAQ Section -->
+        <section id="faq" class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-neutral-900">أسئلة متكررة</h2>
+                <div class="space-y-4" id="faq-accordion">
+                    <div class="bg-white rounded-xl border border-gray-100 shadow-sm"><div class="accordion-button w-full flex justify-between items-center text-right text-lg font-bold p-6 focus:outline-none cursor-pointer"><span class="text-neutral-800">ما هي تكلفة خدمة النقل؟</span><span class="text-secondary text-2xl transition-transform"><i class="fas fa-plus icon-plus"></i><i class="fas fa-minus icon-minus"></i></span></div><div class="accordion-content text-gray-600 px-6 pb-6 pr-6"><p>تعتمد التكلفة على عدة عوامل مثل كمية الأثاث، المسافة، الطابق، والخدمات الإضافية. تواصل معنا للحصول على عرض سعر دقيق ومجاني.</p></div></div>
+                    <div class="bg-white rounded-xl border border-gray-100 shadow-sm"><div class="accordion-button w-full flex justify-between items-center text-right text-lg font-bold p-6 focus:outline-none cursor-pointer"><span class="text-neutral-800">هل تقدمون ضمان على المنقولات؟</span><span class="text-secondary text-2xl transition-transform"><i class="fas fa-plus icon-plus"></i><i class="fas fa-minus icon-minus"></i></span></div><div class="accordion-content text-gray-600 px-6 pb-6 pr-6"><p>نعم، نقدم ضمان كامل ضد أي خدوش أو تلفيات قد تحدث أثناء عملية النقل. سلامة ممتلكاتك هي أولويتنا القصوى.</p></div></div>
+                    <div class="bg-white rounded-xl border border-gray-100 shadow-sm"><div class="accordion-button w-full flex justify-between items-center text-right text-lg font-bold p-6 focus:outline-none cursor-pointer"><span class="text-neutral-800">كم من الوقت تستغرق عملية النقل؟</span><span class="text-secondary text-2xl transition-transform"><i class="fas fa-plus icon-plus"></i><i class="fas fa-minus icon-minus"></i></span></div><div class="accordion-content text-gray-600 px-6 pb-6 pr-6"><p>يعتمد الوقت على حجم العمل والمسافة. عادةً، تستغرق عملية نقل شقة متوسطة الحجم داخل نفس المدينة يوماً واحداً.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- (Contact Section Removed as requested) -->
+    </main>
+
+    <!-- 🦶 Footer -->
+    <footer class="bg-neutral-900 text-gray-400 pt-20 pb-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 text-right">
+                <div class="md:col-span-1">
+                    <h4 class="text-2xl font-black text-white mb-6">شركة الحكمة</h4>
+                    <p class="mb-6 leading-relaxed">نلتزم بتقديم خدمة نقل آمنة، سريعة، وفعالة في جميع أنحاء مصر.</p>
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-white transition-all"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-6">روابط سريعة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="hover:text-secondary transition-colors">من نحن</a></li>
+                        <li><a href="#services" class="hover:text-secondary transition-colors">خدماتنا</a></li>
+                        <li><a href="#process" class="hover:text-secondary transition-colors">خطوات العمل</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-6">مناطق الخدمة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-secondary transition-colors">القاهرة الكبرى</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">الاسكندرية والساحل</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">جميع المحافظات</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-6">اتصل بنا</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 ml-3 text-secondary"></i><span>ميدان الجيش - العباسية، القاهرة</span></li>
+                        <li class="flex items-start"><i class="fas fa-phone-alt mt-1 ml-3 text-secondary"></i><span>خدمة طوال ايام الاسبوع</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-16 pt-8 text-center text-sm">
+                <p>© 2024 شركة الحكمة لنقل العفش. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Facebook Button -->
+    <a href="https://www.facebook.com/people/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%AD%D9%83%D9%85%D9%87-%D9%84%D9%86%D9%82%D9%84-%D9%88%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%A7%D8%AB%D8%A7%D8%AB-%D8%B4%D8%B1%D9%83%D8%A9-%D9%86%D9%82%D9%84-%D8%B9%D9%81%D8%B4-%D9%88%D9%86%D8%B4-%D8%B1%D9%81%D8%B9-%D8%B9%D9%81%D8%B401032231931/61555830733447" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 
+              bg-blue-600 text-white 
+              w-12 h-12 md:w-14 md:h-14 
+              rounded-full 
+              flex items-center justify-center 
+              shadow-2xl border-2 border-white
+              transform hover:scale-110 transition-transform 
+              group" 
+       aria-label="Follow us on Facebook">
+        <i class="fab fa-facebook-f text-2xl"></i>
+    </a>
+
+    <!-- Floating Call Buttons -->
+    <div class="fixed bottom-4 left-4 md:bottom-6 md:left-3 z-40 flex flex-col space-y-2">
+        <!-- 4. BUTTON TEXT REPLACED (No longer shows number) -->
+        <a href="javascript:void(0)" data-phone="01032231931" class="flex items-center justify-center bg-secondary text-white font-bold px-6 py-2 rounded-full shadow-glow transform hover:scale-105 transition-transform group border-2 border-white" aria-label="Call Now">
+            <i class="fas fa-phone text-xl group-hover:animate-ring -scale-x-100"></i>
+            <span class="text-lg tracking-wider mr-2">إتصل الان</span>
+        </a>
+    </div>
+
+    <!-- Confirmation Call Modal (UPDATED) -->
+    <div id="call-modal" class="fixed inset-0 z-[100] hidden bg-neutral-900/90 backdrop-blur-sm flex items-center justify-center p-4 transition-all duration-300">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden transform transition-all scale-100 p-6 text-center relative border-t-8 border-green-500">
+            
+            <!-- Close X Button -->
+            <button id="close-modal-x" class="absolute top-3 right-4 text-gray-300 hover:text-gray-500 transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+
+            <!-- Animated Icon -->
+            <div class="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 relative">
+                 <div class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20"></div>
+                <i class="fas fa-phone-volume text-4xl text-green-600 animate-pulse"></i>
+            </div>
+            
+            <h3 class="text-2xl font-black text-gray-800 mb-6">تأكيد الاتصال</h3>
+            <!-- Note: Removed the redundant Number Display box here as requested -->
+            
+            <!-- Main CTA Button -->
+            <a id="confirm-call" href="#" class="flex flex-col items-center justify-center w-full py-4 rounded-xl bg-gradient-to-r from-green-600 to-green-500 text-white shadow-xl shadow-green-500/40 hover:shadow-green-500/60 hover:-translate-y-1 transition-all duration-300 group border-b-4 border-green-700 active:border-b-0 active:translate-y-1 ring-2 ring-offset-2 ring-green-500">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-phone -scale-x-100 text-3xl group-hover:animate-bounce"></i>
+                    <span class="text-3xl font-black">اتصل الآن</span>
+                </div>
+                <span class="text-sm font-medium mt-1 opacity-90 bg-white/20 px-4 py-0.5 rounded-full shadow-inner font-mono tracking-widest" dir="ltr">01032231931</span>
+            </a>
+            
+            <button id="close-modal" class="mt-6 text-gray-400 text-sm font-medium hover:text-gray-600 transition-colors underline">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- Swiper.js JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Testimonial Slider Logic
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+        let currentIndex = 0;
+        if (sliderWrapper) {
+            const slides = sliderWrapper.querySelectorAll('.slider-slide');
+            const totalSlides = slides.length;
+            const updateSlider = () => { sliderWrapper.style.transform = `translateX(${currentIndex * 100}%)`; };
+            nextButton.addEventListener('click', () => { currentIndex = (currentIndex - 1 + totalSlides) % totalSlides; updateSlider(); });
+            prevButton.addEventListener('click', () => { currentIndex = (currentIndex + 1) % totalSlides; updateSlider(); });
+        }
+
+        // Counter Up Animation
+        const statsBar = document.getElementById('stats-bar');
+        const animateCounter = (el) => {
+            const target = +el.getAttribute('data-target');
+            const prefix = el.getAttribute('data-prefix') || '';
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 2000;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentValue = Math.floor(progress * target);
+                const formattedValue = currentValue.toLocaleString('ar-EG');
+                el.innerText = prefix + formattedValue + suffix;
+                if (progress < 1) { window.requestAnimationFrame(step); } 
+                else { el.innerText = prefix + target.toLocaleString('ar-EG') + suffix; }
+            };
+            window.requestAnimationFrame(step);
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.counter-stat').forEach(counter => { animateCounter(counter); });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        if (statsBar) { observer.observe(statsBar); }
+
+        // Accordion Logic
+        const accordionButtons = document.querySelectorAll('.accordion-button');
+        accordionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                accordionButtons.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+                if (!isExpanded) {
+                    button.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+        
+        // Initialize Swiper
+        document.addEventListener('DOMContentLoaded', () => {
+            const swiper = new Swiper('.hero-swiper-container', {
+                loop: true,
+                effect: 'fade',
+                fadeEffect: { crossFade: true },
+                autoplay: { delay: 4000, disableOnInteraction: false },
+                pagination: { el: '.swiper-pagination', clickable: true },
+            });
+
+            // Modal Logic
+            const modal = document.getElementById('call-modal');
+            const confirmBtn = document.getElementById('confirm-call');
+            const closeBtn = document.getElementById('close-modal');
+            const closeBtnX = document.getElementById('close-modal-x');
+            const callLinks = document.querySelectorAll('a[data-phone]');
+
+            function openModal(phoneNumber) {
+                const cleanNumber = phoneNumber.trim();
+                confirmBtn.setAttribute('href', `tel:${cleanNumber}`);
+                modal.classList.remove('hidden');
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+            }
+
+            callLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    const phoneNumber = link.getAttribute('data-phone');
+                    if(phoneNumber) openModal(phoneNumber);
+                });
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+            
+            if(closeBtnX) {
+                closeBtnX.addEventListener('click', closeModal);
+            }
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
