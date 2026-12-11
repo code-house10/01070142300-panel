@@ -1,14 +1,14 @@
 // Public-site section renderers. Markup mirrors the original index.html 1:1; only content comes from the DB.
 import Link from 'next/link';
-import { rich, optImg, optSrcSet } from '@/lib/content';
+import { rich, optImg, optSrcSet, telHref } from '@/lib/content';
 
 const H = (html) => ({ dangerouslySetInnerHTML: { __html: html } });
 const list = (v) => (Array.isArray(v) ? v : []);
 
-/** Link that opens the call-confirmation modal (handled in SiteScripts). */
+/** Direct call link (no confirmation step). */
 export function CallLink({ phone, className, children, ...rest }) {
   return (
-    <a href="#" data-phone={phone} className={className} {...rest}>
+    <a href={telHref(phone)} className={className} {...rest}>
       {children}
     </a>
   );

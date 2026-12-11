@@ -1,6 +1,6 @@
 import Script from 'next/script';
 import { getSettings, getSection } from '@/lib/content';
-import { Header, Footer, Floating } from '@/components/Chrome';
+import { Header, Footer, Floating, TopBanner } from '@/components/Chrome';
 import SiteScripts from '@/components/SiteScripts';
 import ReviewsWidget from '@/components/ReviewsWidget';
 
@@ -36,6 +36,7 @@ export default async function SiteLayout({ children }) {
     '@type': 'MovingCompany',
     name: s.siteName,
     telephone: s.phone,
+    contactPoint: s.showPhone2 && s.phone2 ? [{ '@type': 'ContactPoint', telephone: s.phone2, contactType: 'customer service' }] : undefined,
     url: s.siteUrl,
     image: s.ogImage ? new URL(s.ogImage, s.siteUrl).href : undefined,
     address: footer?.data?.address ? { '@type': 'PostalAddress', streetAddress: footer.data.address, addressCountry: 'EG' } : undefined,
@@ -59,6 +60,7 @@ export default async function SiteLayout({ children }) {
         </noscript>
       ))}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, '\\u003c') }} />
+      <TopBanner s={s} />
       {header?.enabled !== false && <Header d={header?.data} s={s} />}
       <main>{children}</main>
       {footer?.enabled !== false && <Footer d={footer?.data} s={s} />}

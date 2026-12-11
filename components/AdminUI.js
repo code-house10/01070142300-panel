@@ -181,6 +181,25 @@ function Fields({ fields, data, onChange }) {
           </select>
         );
         break;
+      case 'toggle':
+        return (
+          <label key={f.name} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+            <span className="text-sm font-bold text-gray-700">{f.label}</span>
+            <span className="relative inline-flex shrink-0 items-center">
+              <input type="checkbox" className="peer sr-only" checked={!!v} onChange={(e) => set(f.name, e.target.checked)} />
+              <span className="h-7 w-12 rounded-full bg-gray-300 transition peer-checked:bg-green-500 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40"></span>
+              <span className="absolute right-1 h-5 w-5 rounded-full bg-white shadow transition peer-checked:-translate-x-5"></span>
+            </span>
+          </label>
+        );
+      case 'color':
+        input = (
+          <div className="flex items-center gap-2">
+            <input type="color" className="h-10 w-14 shrink-0 cursor-pointer rounded-lg border border-gray-300 bg-white p-1" value={/^#[0-9a-f]{6}$/i.test(v || '') ? v : '#000000'} onChange={(e) => set(f.name, e.target.value)} />
+            <input className="adm-input" dir="ltr" value={v ?? ''} onChange={(e) => set(f.name, e.target.value)} placeholder="#1E3A8A" />
+          </div>
+        );
+        break;
       case 'icon':
         input = (
           <div className="flex items-center gap-2">

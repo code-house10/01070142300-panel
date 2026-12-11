@@ -1,9 +1,10 @@
-// Header, footer, floating buttons and the call modal (markup mirrors the original index.html).
+// Header, footer, top banner and floating call/WhatsApp buttons (markup mirrors the original index.html).
 import Link from 'next/link';
-import { CallLink } from './Sections';
-import { telHref, asciiUrl } from '@/lib/content';
+import { telHref, waHref, asciiUrl } from '@/lib/content';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+const phone2Of = (s) => (s.showPhone2 && String(s.phone2 || '').trim()) || '';
+const whatsappOf = (s) => (s.showWhatsapp && String(s.whatsapp || '').replace(/\D/g, '')) || '';
 
 function Logo({ s, width, className = '' }) {
   return s.logo ? (
@@ -13,16 +14,63 @@ function Logo({ s, width, className = '' }) {
   );
 }
 
+/** Optional banner above the header, managed from the settings page. */
+export function TopBanner({ s }) {
+  if (!s.showBanner || (!s.bannerImage && !s.bannerText)) return null;
+  const width = Number(s.bannerWidth) > 0 ? `${Number(s.bannerWidth)}px` : '100%';
+  const height = Number(s.bannerHeight) > 0 ? `${Number(s.bannerHeight)}px` : undefined;
+  const href = s.bannerLink === 'call' ? telHref(s.phone) : s.bannerLink;
+  const inner = s.bannerImage ? (
+    <img src={asciiUrl(s.bannerImage)} alt={s.bannerAlt || s.bannerText || s.siteName} decoding="async" className="block w-full" style={{ height: height || 'auto', objectFit: 'cover' }} />
+  ) : (
+    <p className="px-4 py-2 text-center text-sm md:text-base font-bold leading-relaxed" style={{ color: s.bannerTextColor || '#fff', minHeight: height }}>
+      {s.bannerText}
+    </p>
+  );
+  return (
+    <div className="top-banner w-full overflow-hidden" style={{ backgroundColor: s.bannerBg || undefined }}>
+      <div className="mx-auto" style={{ maxWidth: width }}>
+        {href ? (
+          <a href={href} className="block" target={/^https?:/i.test(href) ? '_blank' : undefined} rel="noopener noreferrer">
+            {inner}
+          </a>
+        ) : (
+          inner
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Phone number shown as text with an animated ringing icon. */
+function PhoneText({ phone, className = '' }) {
+  return (
+    <a href={telHref(phone)} className={`header-phone inline-flex items-center gap-1.5 rounded-full border border-secondary/40 bg-secondary/10 px-3 py-0.5 font-extrabold text-primary ${className}`}>
+      <i className="fas fa-phone-alt animate-ring text-secondary text-[0.8em]"></i>
+      <span dir="ltr" className="tracking-wider">{phone}</span>
+    </a>
+  );
+}
+
 export function Header({ d, s }) {
   const links = list(d?.links);
+  const brandMain = s.mobileBrandMain ?? s.shortName;
+  const brandSub = s.mobileBrandSub ?? '';
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-soft border-b border-gray-100">
-      <nav className="container mx-auto px-4 md:px-8 py-3">
-        <div className="flex justify-between items-center">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo s={s} width={s.logoWidth || 95} className="object-contain" />
-            {s.logo && <span className="lg:hidden text-sm font-extrabold text-primary leading-tight">{s.shortName}</span>}
+      <nav className="container mx-auto px-3 md:px-8 py-2 lg:py-3">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 lg:flex lg:justify-between">
+          <Link href="/" className={`items-center gap-3 justify-self-start ${s.logo ? 'flex' : 'hidden lg:flex'}`}>
+            <Logo s={s} width={s.logoWidth || 95} className="object-contain max-w-[56px] sm:max-w-[80px] lg:max-w-none" />
           </Link>
+          {!s.logo && <span className="lg:hidden" aria-hidden="true"></span>}
+          <div className="lg:hidden flex flex-col items-center text-center leading-tight">
+            <Link href="/" className="whitespace-nowrap text-[15px] min-[380px]:text-[17px] sm:text-xl font-black">
+              <span style={{ color: s.mobileBrandMainColor || '#1E3A8A' }}>{brandMain}</span>
+              {brandSub && <span style={{ color: s.mobileBrandSubColor || '#F59E0B' }}> {brandSub}</span>}
+            </Link>
+            {s.showMobileHeaderPhone !== false && s.phone && <PhoneText phone={s.phone} className="mt-1 text-[13px] min-[380px]:text-sm" />}
+          </div>
           <div className="hidden lg:flex items-center space-x-8 space-x-reverse font-bold text-gray-600">
             {links.map((l, i) => (
               <a key={i} href={l.href} className={i === 0 ? 'text-primary hover:text-secondary transition-colors' : 'hover:text-primary transition-colors'}>
@@ -30,7 +78,7 @@ export function Header({ d, s }) {
               </a>
             ))}
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 justify-self-end">
             <a href={telHref(s.phone)} className="hidden md:flex bg-secondary hover:bg-secondary-hover text-white font-bold px-6 py-2.5 rounded-full shadow-glow transition-all transform hover:scale-105">
               <i className="fas fa-phone-alt ml-2"></i> {s.headerCtaText}
             </a>
@@ -40,7 +88,7 @@ export function Header({ d, s }) {
           </div>
         </div>
       </nav>
-      <div id="mobile-menu" className="lg:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+      <div id="mobile-menu" className="lg:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg max-h-[80vh] overflow-y-auto">
         <div className="p-4 flex flex-col items-center justify-center border-b border-gray-100">
           <Logo s={s} width={120} className="mb-2" />
           {s.logo && <span className="text-primary font-bold">{s.shortName}</span>}
@@ -54,6 +102,14 @@ export function Header({ d, s }) {
             {l.label}
           </a>
         ))}
+        <div className="flex flex-wrap items-center justify-center gap-2 p-4">
+          {[s.phone, phone2Of(s)].filter(Boolean).map((p) => <PhoneText key={p} phone={p} className="text-base py-1.5" />)}
+          {whatsappOf(s) && (
+            <a href={waHref(s.whatsapp, s.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-green-500 px-4 py-1.5 font-extrabold text-white">
+              <i className="fab fa-whatsapp text-lg"></i> واتساب
+            </a>
+          )}
+        </div>
       </div>
     </header>
   );
@@ -66,6 +122,7 @@ export function Footer({ d, s }) {
     ['twitter', s.twitter],
     ['instagram', s.instagram],
   ];
+  const phone2 = phone2Of(s);
   return (
     <footer className="bg-neutral-900 text-gray-400 pt-20 pb-10">
       <div className="container mx-auto px-4">
@@ -102,6 +159,12 @@ export function Footer({ d, s }) {
               <li className="flex items-start"><i className="fas fa-map-marker-alt mt-1 ml-3 text-secondary"></i><span>{d.address}</span></li>
               <li className="flex items-start"><i className="fas fa-phone-alt mt-1 ml-3 text-secondary"></i><span>{d.hours}</span></li>
               <li className="flex items-start"><i className="fas fa-mobile-alt mt-1 ml-3 text-secondary"></i><a href={telHref(s.phone)} dir="ltr" className="hover:text-secondary">{s.phone}</a></li>
+              {phone2 && (
+                <li className="flex items-start"><i className="fas fa-mobile-alt mt-1 ml-3 text-secondary"></i><a href={telHref(phone2)} dir="ltr" className="hover:text-secondary">{phone2}</a></li>
+              )}
+              {whatsappOf(s) && (
+                <li className="flex items-start"><i className="fab fa-whatsapp mt-1 ml-3 text-green-500"></i><a href={waHref(s.whatsapp, s.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-secondary">واتساب</a></li>
+              )}
             </ul>
           </div>
         </div>
@@ -113,7 +176,26 @@ export function Footer({ d, s }) {
   );
 }
 
+/** Floating pill: animated ringing icon + the phone number as text. Dials directly (no confirmation step). */
+function CallFab({ phone, label, tone = 'secondary' }) {
+  const bg = tone === 'primary' ? 'bg-primary call-fab-primary' : 'bg-secondary';
+  return (
+    <a href={telHref(phone)} aria-label={`اتصل ${phone}`} className={`call-fab group flex items-center gap-2 ${bg} text-white rounded-full py-1.5 pr-1.5 pl-4 md:pl-5 border-2 border-white transform hover:scale-105 transition-transform`}>
+      <span className="relative flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-full bg-white">
+        <span className="absolute inset-0 rounded-full bg-white animate-ping opacity-60"></span>
+        <i className={`fas fa-phone-volume relative text-base md:text-lg animate-ring ${tone === 'primary' ? 'text-primary' : 'text-secondary'}`}></i>
+      </span>
+      <span className="flex flex-col items-start leading-none">
+        {label && <span className="text-[11px] font-bold opacity-90 mb-0.5">{label}</span>}
+        <span dir="ltr" className="text-base md:text-lg font-black tracking-wider">{phone}</span>
+      </span>
+    </a>
+  );
+}
+
 export function Floating({ s }) {
+  const phone2 = phone2Of(s);
+  const wa = whatsappOf(s);
   return (
     <>
       {s.facebook && (
@@ -121,31 +203,14 @@ export function Floating({ s }) {
           <i className="fab fa-facebook-f text-2xl"></i>
         </a>
       )}
-      <div className="fixed bottom-4 left-4 md:bottom-6 md:left-3 z-40 flex flex-col space-y-2">
-        <CallLink phone={s.phone} className="flex items-center justify-center bg-secondary text-white font-bold px-6 py-2 rounded-full shadow-glow transform hover:scale-105 transition-transform group border-2 border-white" aria-label="Call Now">
-          <i className="fas fa-phone text-xl group-hover:animate-ring -scale-x-100"></i>
-          <span className="text-lg tracking-wider mr-2">{s.callButtonText}</span>
-        </CallLink>
-      </div>
-      <div id="call-modal" className="fixed inset-0 z-[100] hidden bg-neutral-900/90 backdrop-blur-sm flex items-center justify-center p-4 transition-all duration-300">
-        <div className="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden transform transition-all scale-100 p-6 text-center relative border-t-8 border-green-500">
-          <button id="close-modal-x" aria-label="إغلاق" className="absolute top-3 right-4 text-gray-300 hover:text-gray-500 transition-colors">
-            <i className="fas fa-times text-xl"></i>
-          </button>
-          <div className="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 relative">
-            <div className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20"></div>
-            <i className="fas fa-phone-volume text-4xl text-green-600 animate-pulse"></i>
-          </div>
-          <h3 className="text-2xl font-black text-gray-800 mb-6">{s.modalTitle}</h3>
-          <a id="confirm-call" href={telHref(s.phone)} className="flex flex-col items-center justify-center w-full py-4 rounded-xl bg-gradient-to-r from-green-600 to-green-500 text-white shadow-xl shadow-green-500/40 hover:shadow-green-500/60 hover:-translate-y-1 transition-all duration-300 group border-b-4 border-green-700 active:border-b-0 active:translate-y-1 ring-2 ring-offset-2 ring-green-500">
-            <div className="flex items-center gap-3">
-              <i className="fas fa-phone -scale-x-100 text-3xl group-hover:animate-bounce"></i>
-              <span className="text-3xl font-black">اتصل الآن</span>
-            </div>
-            <span className="text-sm font-medium mt-1 opacity-90 bg-white/20 px-4 py-0.5 rounded-full shadow-inner font-mono tracking-widest" dir="ltr">{s.phone}</span>
+      <div className="fixed bottom-4 left-4 md:bottom-6 md:left-3 z-40 flex flex-col items-end gap-2">
+        {wa && (
+          <a href={waHref(wa, s.whatsappMessage)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="wa-fab relative flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-green-500 text-white border-2 border-white shadow-2xl transform hover:scale-110 transition-transform">
+            <i className="fab fa-whatsapp text-2xl md:text-3xl"></i>
           </a>
-          <button id="close-modal" className="mt-6 text-gray-400 text-sm font-medium hover:text-gray-600 transition-colors underline">إلغاء</button>
-        </div>
+        )}
+        {phone2 && <CallFab phone={phone2} tone="primary" />}
+        {s.phone && <CallFab phone={s.phone} label={s.callButtonText} />}
       </div>
     </>
   );

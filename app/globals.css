@@ -46,6 +46,25 @@ html { scroll-behavior: smooth; }
   20%, 40%, 60%, 80% { transform: rotate(15deg) scale(1.1); }
 }
 .animate-ring { animation: ring-animation 2s ease-in-out infinite; }
+/* Floating call / WhatsApp buttons: soft pulsing glow */
+@keyframes call-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55), 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+  50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0), 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+}
+@keyframes call-glow-primary {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.5), 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+  50% { box-shadow: 0 0 0 10px rgba(30, 58, 138, 0), 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+}
+@keyframes wa-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+}
+.call-fab { animation: call-glow 2s ease-in-out infinite; }
+.call-fab-primary { animation-name: call-glow-primary; }
+.wa-fab { animation: wa-glow 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .call-fab, .wa-fab, .animate-ring { animation: none; }
+}
 .slider-container { overflow: hidden; }
 .slider-wrapper { display: flex; transition: transform 0.5s ease-in-out; }
 .slider-slide { min-width: 100%; box-sizing: border-box; }

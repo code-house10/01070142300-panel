@@ -1,5 +1,5 @@
 'use client';
-// Port of the original inline <script> (menu, testimonials slider, counters, accordion, hero swiper, call modal).
+// Port of the original inline <script> (menu, testimonials slider, counters, accordion, hero swiper). Call links dial directly.
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Swiper from 'swiper';
@@ -81,23 +81,6 @@ export default function SiteScripts() {
         pagination: { el: '.swiper-pagination', clickable: true },
       });
     }
-
-    // Call confirmation modal
-    const modal = $('call-modal');
-    const confirm = $('confirm-call');
-    const close = () => modal.classList.add('hidden');
-    document.querySelectorAll('a[data-phone]').forEach((a) =>
-      on(a, 'click', (e) => {
-        e.preventDefault();
-        const phone = a.getAttribute('data-phone')?.trim();
-        if (!phone || !modal) return;
-        confirm.setAttribute('href', `tel:${phone}`);
-        modal.classList.remove('hidden');
-      }),
-    );
-    on($('close-modal'), 'click', close);
-    on($('close-modal-x'), 'click', close);
-    on(modal, 'click', (e) => e.target === modal && close());
 
     return () => {
       ac.abort();
