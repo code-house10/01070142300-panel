@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const NAV = [
   ['/admin', 'fa-layer-group', 'أقسام الموقع'],
+  ['/admin/media', 'fa-images', 'مكتبة الصور'],
   ['/admin/posts', 'fa-newspaper', 'المقالات'],
   ['/admin/settings', 'fa-cog', 'الإعدادات و SEO'],
   ['/admin/account', 'fa-user-lock', 'الحساب'],

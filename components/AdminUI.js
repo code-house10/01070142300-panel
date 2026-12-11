@@ -5,6 +5,8 @@ import {
   uploadImage, saveSection, restoreSection, saveSettings, restoreSettings,
   setSectionEnabled, reorderSections, savePost, deletePost, login, changePassword,
 } from '@/app/admin/actions';
+import { MediaPicker } from '@/components/MediaLibrary';
+import { SECTION_HINTS } from '@/lib/admin-schema';
 
 // ---------- small pieces ----------
 function Notice({ state }) {
@@ -20,6 +22,7 @@ function Notice({ state }) {
 export function ImageField({ value, onChange, name }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [lib, setLib] = useState(false);
   const fileRef = useRef(null);
   async function pick(e) {
     const file = e.target.files?.[0];
@@ -36,12 +39,21 @@ export function ImageField({ value, onChange, name }) {
   }
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-      <div className="flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-gray-300 bg-gray-50 sm:w-36">
-        {value ? <img src={value} alt="" className="h-full w-full object-cover" /> : <i className="fas fa-image text-2xl text-gray-300"></i>}
-      </div>
+      <button
+        type="button"
+        title="اختر من المكتبة"
+        onClick={() => setLib(true)}
+        className="flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-gray-300 bg-gray-50 hover:border-primary sm:h-24 sm:w-36"
+      >
+        {/* loading=lazy: no preload "Link" header (non-ASCII URLs there crash the page render) */}
+        {value ? <img src={value} alt="" loading="lazy" className="h-full w-full object-cover" /> : <i className="fas fa-image text-2xl text-gray-300"></i>}
+      </button>
       <div className="flex-1 space-y-2">
         <input className="adm-input" dir="ltr" name={name} value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder="رابط الصورة أو ارفع من جهازك" />
         <div className="flex flex-wrap gap-2">
+          <button type="button" className="adm-btn-light" onClick={() => setLib(true)}>
+            <i className="fas fa-images"></i> {value ? 'تغيير من المكتبة' : 'اختيار من المكتبة'}
+          </button>
           <button type="button" className="adm-btn-light" disabled={busy} onClick={() => fileRef.current?.click()}>
             <i className={`fas ${busy ? 'fa-spinner fa-spin' : 'fa-upload'}`}></i> {busy ? 'جاري الرفع...' : 'رفع صورة'}
           </button>
@@ -54,6 +66,7 @@ export function ImageField({ value, onChange, name }) {
         {err && <p className="text-sm text-red-600">{err}</p>}
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/x-icon" className="hidden" onChange={pick} />
       </div>
+      {lib && <MediaPicker current={value} onSelect={([url]) => url && onChange(url)} onClose={() => setLib(false)} />}
     </div>
   );
 }
@@ -70,6 +83,9 @@ function itemTitle(item, i) {
 function ListField({ field, value, onChange }) {
   const items = Array.isArray(value) ? value : [];
   const [open, setOpen] = useState(null);
+  const [lib, setLib] = useState(false);
+  // First image field of the item (e.g. slide background), used for thumbnails and "add many images".
+  const imgField = field.fields.find((f) => f.type === 'image')?.name;
   const set = (next) => onChange(next);
   const move = (i, d) => {
     const j = i + d;
@@ -86,6 +102,11 @@ function ListField({ field, value, onChange }) {
           <div className="flex items-center gap-1 p-2">
             <button type="button" className="flex-1 truncate px-2 py-1 text-right text-sm font-bold text-gray-700" onClick={() => setOpen(open === i ? null : i)}>
               <i className={`fas fa-chevron-${open === i ? 'down' : 'left'} ml-2 text-xs text-gray-400`}></i>
+              {imgField && (
+                <span className="ml-2 inline-flex h-10 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-gray-200 align-middle">
+                  {item[imgField] ? <img src={item[imgField]} alt="" loading="lazy" className="h-full w-full object-cover" /> : <i className="fas fa-image text-gray-400"></i>}
+                </span>
+              )}
               {itemTitle(item, i)}
             </button>
             <button type="button" title="لأعلى" className="h-9 w-9 rounded-lg text-gray-500 hover:bg-white" onClick={() => move(i, -1)}><i className="fas fa-arrow-up"></i></button>
@@ -116,6 +137,20 @@ function ListField({ field, value, onChange }) {
       >
         <i className="fas fa-plus"></i> إضافة عنصر
       </button>
+      {imgField && (
+        <>
+          <button type="button" className="adm-btn-light w-full border-dashed" onClick={() => setLib(true)}>
+            <i className="fas fa-images"></i> إضافة عدة عناصر دفعة واحدة من مكتبة الصور
+          </button>
+          {lib && (
+            <MediaPicker
+              multiple
+              onClose={() => setLib(false)}
+              onSelect={(urls) => urls.length && set([...items, ...urls.map((url) => ({ ...emptyItem(field.fields), [imgField]: url }))])}
+            />
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -256,7 +291,10 @@ export function SectionList({ sections, fixed }) {
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold text-gray-800">{s.label}</p>
-              <p className="text-xs text-gray-400">{isFixed ? 'موضع ثابت' : `الترتيب ${i + 1}`}</p>
+              <p className="text-xs text-gray-400">
+                {isFixed ? 'موضع ثابت' : `الترتيب ${i + 1}`}
+                {SECTION_HINTS[s.key] && <span className="text-gray-500"> · {SECTION_HINTS[s.key]}</span>}
+              </p>
             </div>
             {!isFixed && (
               <>

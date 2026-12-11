@@ -1,13 +1,13 @@
 // Header, footer, floating buttons and the call modal (markup mirrors the original index.html).
 import Link from 'next/link';
 import { CallLink } from './Sections';
-import { telHref } from '@/lib/content';
+import { telHref, asciiUrl } from '@/lib/content';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
 function Logo({ s, width, className = '' }) {
   return s.logo ? (
-    <img src={s.logo} alt={`شعار ${s.siteName}`} style={{ width: `${width}px`, height: 'auto' }} className={className} />
+    <img src={asciiUrl(s.logo)} alt={`شعار ${s.siteName}`} style={{ width: `${width}px`, height: 'auto' }} className={className} />
   ) : (
     <span className={`text-xl md:text-2xl font-black text-primary whitespace-nowrap ${className}`}>{s.shortName}</span>
   );

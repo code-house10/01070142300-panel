@@ -11,6 +11,7 @@ import { q } from '@/lib/db.mjs';
 import { createSession, destroySession, requireAdmin } from '@/lib/auth';
 import { SECTION_FIELDS, SETTINGS_FIELDS, cleanData } from '@/lib/admin-schema';
 import { DEFAULT_SECTIONS, DEFAULT_SETTINGS } from '@/lib/seed-data.mjs';
+import { collectImageUrls, fileNameOf } from '@/lib/media.mjs';
 
 const refresh = () => revalidatePath('/', 'layout');
 
@@ -175,14 +176,87 @@ export async function uploadImage(form) {
     ext = 'webp';
   }
   const name = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${ext}`;
+  // Keep the original name (without path / odd characters) only as a label in the media library.
+  const label = String(file.name || name).replace(/[\\/<>"'`]/g, '').trim().slice(0, 150) || name;
+  let url;
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { put } = await import('@vercel/blob');
     const blob = await put(`uploads/${name}`, buf, { access: 'public', contentType: ext === 'webp' ? 'image/webp' : file.type || undefined });
-    return { url: blob.url };
+    url = blob.url;
+  } else {
+    if (process.env.VERCEL) return { error: 'أضف Vercel Blob للمشروع لتفعيل رفع الصور' };
+    const dir = path.join(process.cwd(), 'public', 'uploads');
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(path.join(dir, name), buf);
+    url = `/uploads/${name}`;
   }
-  if (process.env.VERCEL) return { error: 'أضف Vercel Blob للمشروع لتفعيل رفع الصور' };
-  const dir = path.join(process.cwd(), 'public', 'uploads');
-  await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(path.join(dir, name), buf);
-  return { url: `/uploads/${name}` };
+  const [row] = await q(
+    `INSERT INTO media (url, name, size) VALUES ($1, $2, $3)
+     ON CONFLICT (url) DO UPDATE SET name = $2 RETURNING id, url, name, size, created_at`,
+    [url, label, buf.length],
+  );
+  return { url, item: { ...row, used: false } };
+}
+
+// ---------- media library ----------
+/** All image URLs referenced by the site content (to mark images that are in use). */
+async function usedImageUrls() {
+  const urls = new Set();
+  for (const r of await q('SELECT data FROM sections')) collectImageUrls(r.data, urls);
+  for (const r of await q(`SELECT value FROM settings WHERE key = 'site'`)) collectImageUrls(r.value, urls);
+  const posts = await q(`SELECT cover, content FROM posts`);
+  for (const p of posts) collectImageUrls(p.cover, urls);
+  const content = posts.map((p) => p.content).join('\n');
+  return { urls, content };
+}
+
+export async function listMedia() {
+  await requireAdmin();
+  const rows = await q('SELECT id, url, name, size, created_at FROM media ORDER BY created_at DESC, id DESC');
+  const { urls, content } = await usedImageUrls();
+  return rows.map((r) => ({ ...r, used: urls.has(r.url) || content.includes(r.url) }));
+}
+
+/** Adds an image link (e.g. from ImageKit) to the library without uploading a file. */
+export async function addMediaUrl(rawUrl) {
+  await requireAdmin();
+  const url = String(rawUrl || '').trim().slice(0, 2000);
+  if (!/^(\/|https?:\/\/)[^\s"'<>]+$/i.test(url)) return { error: 'الرابط غير صالح' };
+  const name = fileNameOf(url) || url.slice(0, 150);
+  const [row] = await q(
+    `INSERT INTO media (url, name) VALUES ($1, $2) ON CONFLICT (url) DO UPDATE SET url = EXCLUDED.url
+     RETURNING id, url, name, size, created_at`,
+    [url, name],
+  );
+  return { item: { ...row, used: false } };
+}
+
+const LOCAL_UPLOAD = /^\/uploads\/([\w.-]+)$/;
+
+/** Deletes library entries. Files we stored (public/uploads or Vercel Blob) are deleted too; external links are only removed from the library. */
+export async function deleteMedia(ids) {
+  await requireAdmin();
+  const list = (Array.isArray(ids) ? ids : [ids]).map(Number).filter(Number.isInteger).slice(0, 500);
+  if (!list.length) return { deleted: [] };
+  const rows = await q('SELECT id, url FROM media WHERE id = ANY($1::int[])', [list]);
+  const deleted = [];
+  let failed = 0;
+  for (const r of rows) {
+    try {
+      const local = r.url.match(LOCAL_UPLOAD);
+      if (local) {
+        await fs.unlink(path.join(process.cwd(), 'public', 'uploads', local[1])).catch((e) => {
+          if (e.code !== 'ENOENT') throw e;
+        });
+      } else if (process.env.BLOB_READ_WRITE_TOKEN && /^https:\/\/[^/]+\.blob\.vercel-storage\.com\//.test(r.url)) {
+        const { del } = await import('@vercel/blob');
+        await del(r.url);
+      }
+      await q('DELETE FROM media WHERE id = $1', [r.id]);
+      deleted.push(r.id);
+    } catch {
+      failed++;
+    }
+  }
+  return failed ? { deleted, error: `تعذر حذف ${failed} صورة` } : { deleted };
 }
